@@ -53,7 +53,7 @@ source install/setup.bash
 先确认原压缩包中的 `sim_mujoco` 已经解压，例如：
 
 ```text
-~/link_u_os_competition-main/Raicom2026/sim_mujoco
+~/x2_ws/link_u_os_competition-main/Raicom2026/sim_mujoco
 ```
 
 生成一份独立配置，不覆盖官方文件：
@@ -62,7 +62,7 @@ source install/setup.bash
 source ~/x2_ws/x2_competition_ws/install/setup.bash
 
 ros2 run x2_competition_bringup prepare_sim_configuration \
-  --base-config ~/link_u_os_competition-main/Raicom2026/sim_mujoco/configuration \
+  --base-config ~/x2_ws/link_u_os_competition-main/Raicom2026/sim_mujoco/configuration \
   --output ~/x2_competition_generated/configuration
 ```
 
@@ -72,7 +72,7 @@ ros2 run x2_competition_bringup prepare_sim_configuration \
 export ROS_DOMAIN_ID=20
 export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
 
-cd ~/link_u_os_competition-main/Raicom2026/sim_mujoco/bin
+cd ~/x2_ws/link_u_os_competition-main/Raicom2026/sim_mujoco/bin
 ./start_sim.sh -c ~/x2_competition_generated/configuration
 ```
 
@@ -81,9 +81,9 @@ cd ~/link_u_os_competition-main/Raicom2026/sim_mujoco/bin
 ```bash
 export ROS_DOMAIN_ID=20
 source /opt/ros/humble/setup.bash
-source ~/link_u_os_competition-main/Raicom2026/aimdk_msgs/share/aimdk_msgs/local_setup.bash
+source ~/x2_ws/link_u_os_competition-main/Raicom2026/aimdk_msgs/share/aimdk_msgs/local_setup.bash
 
-cd ~/link_u_os_competition-main/Raicom2026/mc/bin
+cd ~/x2_ws/link_u_os_competition-main/Raicom2026/mc/bin
 ./em_run.sh
 ```
 

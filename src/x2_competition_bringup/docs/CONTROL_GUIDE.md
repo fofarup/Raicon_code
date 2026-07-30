@@ -17,7 +17,7 @@ AimDK SDK 本身不包含 MuJoCo 比赛场景。只启动 AimDK 并不会出现�
 export ROS_DOMAIN_ID=20
 export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
 
-cd ~/link_u_os_competition-main/Raicom2026/sim_mujoco/bin
+cd ~/x2_ws/link_u_os_competition-main/Raicom2026/sim_mujoco/bin
 ./start_sim.sh -c ~/x2_competition_generated/configuration
 ```
 
@@ -27,9 +27,9 @@ cd ~/link_u_os_competition-main/Raicom2026/sim_mujoco/bin
 export ROS_DOMAIN_ID=20
 export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
 source /opt/ros/humble/setup.bash
-source ~/link_u_os_competition-main/Raicom2026/aimdk_msgs/share/aimdk_msgs/local_setup.bash
+source ~/x2_ws/link_u_os_competition-main/Raicom2026/aimdk_msgs/share/aimdk_msgs/local_setup.bash
 
-cd ~/link_u_os_competition-main/Raicom2026/mc/bin
+cd ~/x2_ws/link_u_os_competition-main/Raicom2026/mc/bin
 ./em_run.sh
 ```
 
@@ -38,7 +38,7 @@ cd ~/link_u_os_competition-main/Raicom2026/mc/bin
 ```bash
 export ROS_DOMAIN_ID=20
 source /opt/ros/humble/setup.bash
-source ~/link_u_os_competition-main/Raicom2026/aimdk_msgs/share/aimdk_msgs/local_setup.bash
+source ~/x2_ws/link_u_os_competition-main/Raicom2026/aimdk_msgs/share/aimdk_msgs/local_setup.bash
 
 ros2 service list | grep aimdk
 ros2 topic list | grep aima
@@ -309,4 +309,3 @@ ros2 run py_examples navigation
 8. 真机建图并测量比赛点位。
 9. 使用重定位和导航例程。
 10. 最后再把六个任务串成状态机。
-

@@ -74,15 +74,14 @@ rosdep update
 ## 2. 解压赛事环境
 
 ```bash
-mkdir -p ~/raicom
-cd ~/raicom
-tar -xzf ~/Downloads/link_u_os_competition-main.tar.gz
+mkdir -p ~/x2_ws
+tar -xzf ~/Downloads/link_u_os_competition-main.tar.gz -C ~/x2_ws
 ```
 
 设置路径：
 
 ```bash
-export RAICOM_ROOT="$HOME/raicom/link_u_os_competition-main/Raicom2026"
+export RAICOM_ROOT="$HOME/x2_ws/link_u_os_competition-main/Raicom2026"
 ```
 
 检查三个核心目录：
@@ -96,7 +95,7 @@ test -d "$RAICOM_ROOT/aimdk-aarch64-1bde262f-artifacts" && echo "AimDK artifacts
 为了以后新终端继续使用，可以加入 `~/.bashrc`：
 
 ```bash
-echo 'export RAICOM_ROOT="$HOME/raicom/link_u_os_competition-main/Raicom2026"' \
+echo 'export RAICOM_ROOT="$HOME/x2_ws/link_u_os_competition-main/Raicom2026"' \
   >> ~/.bashrc
 source ~/.bashrc
 ```

@@ -130,7 +130,7 @@ ros2 interface show aimdk_msgs/srv/GetMcAction
 
 ```bash
 cd ~
-git clone https://github.com/fofarup/睿抗代码.git x2_competition_ws
+git clone https://github.com/fofarup/raicom-code.git x2_competition_ws
 ```
 
 如果当前 Git/终端不能正确处理中文仓库地址，可以从 GitHub 页面下载 ZIP，再解压并命名为：
@@ -614,4 +614,3 @@ source "$RAICOM_ROOT/aimdk_msgs/share/aimdk_msgs/local_setup.bash"
 ### 真机没有 SLAM接口
 
 SLAM 是选装模块且默认可能关闭，需要联系赛事方或智元支持。
-

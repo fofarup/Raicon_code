@@ -126,30 +126,37 @@ ros2 interface show aimdk_msgs/srv/GetMcAction
 
 ## 4. 获取“睿抗代码”项目
 
+后续所有命令统一使用项目路径：
+
+```text
+~/x2_ws/x2_competition_ws
+```
+
 使用 GitHub：
 
 ```bash
-cd ~
-git clone https://github.com/fofarup/Raicon_code.git x2_competition_ws
+mkdir -p ~/x2_ws
+git clone https://github.com/fofarup/Raicon_code.git \
+  ~/x2_ws/x2_competition_ws
 ```
 
 如果当前 Git/终端不能正确处理中文仓库地址，可以从 GitHub 页面下载 ZIP，再解压并命名为：
 
 ```text
-~/x2_competition_ws
+~/x2_ws/x2_competition_ws
 ```
 
 也可以解压项目附件：
 
 ```bash
-cd ~
-tar -xzf ~/Downloads/x2_competition_ws.tar.gz
+mkdir -p ~/x2_ws
+tar -xzf ~/Downloads/x2_competition_ws.tar.gz -C ~/x2_ws
 ```
 
 ## 5. 构建比赛地图环境包
 
 ```bash
-cd ~/x2_competition_ws
+cd ~/x2_ws/x2_competition_ws
 source /opt/ros/humble/setup.bash
 rosdep install --from-paths src --ignore-src -r -y
 colcon build --symlink-install
@@ -175,7 +182,7 @@ x2_competition_bringup waypoint_markers
 本项目不会直接覆盖赛事 SDK，而是复制一份基础配置再加入地图附件：
 
 ```bash
-source ~/x2_competition_ws/install/setup.bash
+source ~/x2_ws/x2_competition_ws/install/setup.bash
 
 ros2 run x2_competition_bringup prepare_sim_configuration \
   --base-config "$RAICOM_ROOT/sim_mujoco/configuration" \
@@ -344,7 +351,7 @@ Esc：退出
 
 ```bash
 source /opt/ros/humble/setup.bash
-source ~/x2_competition_ws/install/setup.bash
+source ~/x2_ws/x2_competition_ws/install/setup.bash
 
 ros2 launch x2_competition_bringup \
   competition_environment.launch.py profile:=mujoco
@@ -371,7 +378,7 @@ MarkerArray
 仿真点位配置文件：
 
 ```text
-~/x2_competition_ws/src/x2_competition_bringup/config/competition_waypoints.yaml
+~/x2_ws/x2_competition_ws/src/x2_competition_bringup/config/competition_waypoints.yaml
 ```
 
 ## 14. 从仿真切换到真机
@@ -491,7 +498,7 @@ sqlite3 /agibot/data/var/MapManagerModule/map.db \
 
 ```bash
 nano \
-  ~/x2_competition_ws/src/x2_competition_bringup/config/competition_waypoints.yaml
+  ~/x2_ws/x2_competition_ws/src/x2_competition_bringup/config/competition_waypoints.yaml
 ```
 
 填写：
@@ -521,7 +528,7 @@ profiles:
 修改后重新构建：
 
 ```bash
-cd ~/x2_competition_ws
+cd ~/x2_ws/x2_competition_ws
 colcon build --symlink-install
 source install/setup.bash
 ```

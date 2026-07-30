@@ -38,10 +38,10 @@ x2_competition_ws/
 
 ## 在 Ubuntu 22.04 上构建
 
-将整个 `x2_competition_ws` 复制到 Ubuntu：
+本文统一假定项目存放在 `~/x2_ws/x2_competition_ws`：
 
 ```bash
-cd ~/x2_competition_ws
+cd ~/x2_ws/x2_competition_ws
 source /opt/ros/humble/setup.bash
 rosdep install --from-paths src --ignore-src -r -y
 colcon build --symlink-install
@@ -59,7 +59,7 @@ source install/setup.bash
 生成一份独立配置，不覆盖官方文件：
 
 ```bash
-source ~/x2_competition_ws/install/setup.bash
+source ~/x2_ws/x2_competition_ws/install/setup.bash
 
 ros2 run x2_competition_bringup prepare_sim_configuration \
   --base-config ~/link_u_os_competition-main/Raicom2026/sim_mujoco/configuration \
@@ -92,7 +92,7 @@ cd ~/link_u_os_competition-main/Raicom2026/mc/bin
 ## 查看比赛点位
 
 ```bash
-source ~/x2_competition_ws/install/setup.bash
+source ~/x2_ws/x2_competition_ws/install/setup.bash
 ros2 launch x2_competition_bringup competition_environment.launch.py profile:=mujoco
 ```
 
@@ -129,4 +129,3 @@ ros2 launch x2_competition_bringup competition_environment.launch.py profile:=re
 原始 `link_u_os_competition-main.tar.gz`、`mc`、`sim_mujoco` 和完整
 AimDK 预编译产物体积较大，不重复上传。使用时仍需从赛事资料包获得这些
 基础运行程序。
-

@@ -1,0 +1,33 @@
+# ROS 2 / colcon
+build/
+install/
+log/
+
+# Generated simulator configuration
+generated/
+x2_competition_generated/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# IDE and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Secrets and local settings
+.env
+.env.*
+*.key
+*.pem
+
+# Large local archives and logs
+*.tar
+*.tar.gz
+*.zip
+*.log
+

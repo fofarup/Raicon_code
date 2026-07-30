@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>x2_competition_bringup</name>
+  <version>0.1.0</version>
+  <description>Raicom 2026 X2 competition MuJoCo scene and bringup helpers.</description>
+  <maintainer email="178082988+fofarup@users.noreply.github.com">fofarup</maintainer>
+  <license>MulanPSL-2.0</license>
+
+  <buildtool_depend>ament_python</buildtool_depend>
+
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>visualization_msgs</exec_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>
+

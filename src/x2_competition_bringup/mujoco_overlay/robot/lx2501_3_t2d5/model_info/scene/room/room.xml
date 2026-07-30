@@ -1,0 +1,70 @@
+<mujoco model="room">
+    <asset>
+        <!-- ================= 墙体材质 ================= -->
+        <texture type="2d" name="tex_wall" file="Smooth_Concrete_Wall_.png"/>
+        <material name="mat_long" texture="tex_wall" texuniform="false" texrepeat="1.5 1" reflectance="0.2"/>
+        <material name="mat_short" texture="tex_wall" texuniform="false" texrepeat="0.5 1" reflectance="0.2"/>
+
+        <!-- ================= 区域文字材质 ================= -->
+        <texture type="2d" name="tex_start" file="label_start.png"/>
+        <texture type="2d" name="tex_i1" file="label_i1.png"/>
+        <texture type="2d" name="tex_i2" file="label_i2.png"/>
+        <texture type="2d" name="tex_work" file="label_work.png"/>
+        <texture type="2d" name="tex_sign" file="label_sign.png"/>
+
+        <!-- 创建材质 (开启透明通道 rgba) -->
+        <material name="mat_start" texture="tex_start" rgba="1 1 1 1"/>
+        <material name="mat_i1" texture="tex_i1" rgba="1 1 1 1"/>
+        <material name="mat_i2" texture="tex_i2" rgba="1 1 1 1"/>
+        <material name="mat_work" texture="tex_work" rgba="1 1 1 1"/>
+        <material name="mat_sign" texture="tex_sign" rgba="1 1 1 1"/>
+
+        <!-- 桌椅模型 -->
+        <mesh name="table" file="../../object/mesh/table.stl" scale="0.15 0.15 0.23"/>
+        <mesh name="chair" file="../../object/mesh/chair.stl" scale="0.2 0.2 0.2"/>
+    </asset>
+
+    <worldbody>
+        <!-- ================= 墙体结构 ================= -->
+        <body name="wall_left" pos="-2 0 0.15" quat="0.7071068 0 0 0.7071068">
+            <geom type="box" size="2 0.15 0.02" axisangle="1 0 0 90" rgba="1 1 1 1" material="mat_long"/>
+        </body>
+        <body name="wall_front_left" pos="-1.45 -2 0.15" quat="1 0 0 0">
+            <geom type="box" size="0.58 0.15 0.02" axisangle="1 0 0 90" rgba="1 1 1 1" material="mat_short"/>
+        </body>
+        <body name="wall_front_right" pos="1.45 -2 0.15" quat="1 0 0 0">
+            <geom type="box" size="0.58 0.15 0.02" axisangle="1 0 0 90" rgba="1 1 1 1" material="mat_short"/>
+        </body>
+        <body name="wall_right" pos="2 0 0.15" quat="0.7071068 0 0 0.7071068">
+            <geom type="box" size="2 0.15 0.02" axisangle="1 0 0 90" rgba="1 1 1 1" material="mat_long"/>
+        </body>
+        <body name="wall_back" pos="0 2 0.15" quat="1 0 0 0">
+            <geom type="box" size="2 0.15 0.02" axisangle="1 0 0 90" rgba="1 1 1 1" material="mat_long"/>
+        </body>
+
+        <!-- ================= 各个区域区域  ================= -->
+	<!-- 出发区 -->
+        <geom name="start_text" type="cylinder" size="0.25 0.001" pos="-1.5 -1.5 0" material="mat_start" contype="0" conaffinity="0"/>
+        <!-- 交互I区 -->
+        <geom name="i1_text" type="cylinder" size="0.25 0.001" pos="0 1.7 0" material="mat_i1" contype="0" conaffinity="0"/>
+        <!-- 交互II区 -->
+        <geom name="i2_text" type="cylinder" size="0.25 0.001" pos="0 1 0" material="mat_i2" contype="0" conaffinity="0"/>
+        <!-- 作业区 -->
+        <geom name="work_text" type="cylinder" size="0.25 0.001" pos="1 -1.5 0" material="mat_work" contype="0" conaffinity="0"/>
+
+        <!-- ================= 桌椅 ================= -->
+        <body name="table" pos="1.5 -1.4 0" quat="1 0 0 0">
+            <geom type="mesh" mesh="table" rgba="1 1 1 1"/>
+        </body>
+        <!--<body name="chair" pos="0 1.5 0" quat="0.7071068 0 0 -0.7071068">
+            <geom type="mesh" mesh="chair" rgba="1 1 1 1"/>
+        </body> -->
+
+        <!-- ================= 场地立式指示牌 ================= -->
+        <body name="signboard_body" pos="-2.5 -2.5 0" axisangle="0 0 1 -45">
+            <geom type="cylinder" size="0.03 0.37" pos="0 0 0.37" rgba="0.6 0.6 0.6 1"/>
+            <geom type="box" size="0.6 0.02 0.2" pos="0 0 0.9" rgba="0.2 0.2 0.2 1"/>
+            <geom name="sign_poster" type="box" size="0.58 0.18 0.001" pos="0 -0.021 0.9" euler="90 0 0" material="mat_sign" contype="0" conaffinity="0"/>
+        </body>
+    </worldbody>
+</mujoco>

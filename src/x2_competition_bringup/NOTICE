@@ -1,0 +1,11 @@
+The files under mujoco_overlay are copied from:
+
+  link_u_os_competition-main.tar.gz
+  link_u_os_competition-main/Raicom2026/sim_mujoco/configuration/robot/
+
+The source archive identifies the project as "Link-u OS Competition" and is
+licensed under Mulan PSL v2. The original LICENSE is included with this package.
+
+The waypoint values in config/competition_waypoints.yaml were derived from
+the corresponding MuJoCo XML scene. They are simulation coordinates only.
+

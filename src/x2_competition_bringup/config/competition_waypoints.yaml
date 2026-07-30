@@ -1,0 +1,82 @@
+schema_version: 1
+
+profiles:
+  mujoco:
+    description: >-
+      Coordinates extracted from Raicom2026 MuJoCo room.xml. They are simulation
+      world coordinates and must not be reused as real-robot SLAM coordinates.
+    map_type: mujoco_scene
+    frame_id: world
+    map_name: raicom2026_mujoco
+    map_id: null
+    waypoints:
+      start:
+        x: -1.5
+        y: -1.5
+        z: 0.05
+        yaw: 0.0
+        source_element: start_text
+      interaction_1:
+        x: 0.0
+        y: 1.7
+        z: 0.05
+        yaw: 0.0
+        source_element: i1_text
+      interaction_2:
+        x: 0.0
+        y: 1.0
+        z: 0.05
+        yaw: 0.0
+        source_element: i2_text
+      work:
+        x: 1.0
+        y: -1.5
+        z: 0.05
+        yaw: 0.0
+        source_element: work_text
+      table_center:
+        x: 1.5
+        y: -1.4
+        z: 0.0
+        yaw: 0.0
+        source_element: table
+      mug:
+        x: 1.5
+        y: -1.4
+        z: 0.55
+        yaw: 0.0
+        source_element: mug_frame
+
+  real_robot:
+    description: >-
+      Fill this profile after building the map on the physical competition
+      field. Null coordinates are intentionally not published.
+    map_type: agibot_slam
+    frame_id: map
+    map_name: raicom2026_competition
+    map_id: null
+    relocalization_origin_pixels:
+      u: null
+      v: null
+    waypoints:
+      start:
+        x: null
+        y: null
+        yaw: null
+      interaction_1:
+        x: null
+        y: null
+        yaw: null
+      interaction_2:
+        x: null
+        y: null
+        yaw: null
+      work:
+        x: null
+        y: null
+        yaw: null
+      pre_grasp:
+        x: null
+        y: null
+        yaw: null
+

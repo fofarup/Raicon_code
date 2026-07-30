@@ -6,6 +6,8 @@ log/
 # Generated simulator configuration
 generated/
 x2_competition_generated/
+ros2_runtime/
+sim_runtime/
 
 # Python
 __pycache__/
@@ -30,4 +32,3 @@ Thumbs.db
 *.tar.gz
 *.zip
 *.log
-

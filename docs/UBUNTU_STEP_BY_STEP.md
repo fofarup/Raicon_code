@@ -1,5 +1,10 @@
 # Ubuntu 22.04 逐步操作教程
 
+> `sim-control` 分支当前请以
+> [`../user_control/README.md`](../user_control/README.md) 为准。本文保留的是
+> `main` 分支的完整地图工具与真机教程，其中的旧构建目录不用于本分支的
+> 首次仿真控制。
+
 本文从“已经装好 Ubuntu 22.04 和 ROS 2 Humble”开始，说明如何部署赛事仿真包、加入比赛地图、运行官方示例，以及连接 X2 真机。
 
 ## 0. 准备文件

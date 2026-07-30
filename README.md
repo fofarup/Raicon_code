@@ -1,5 +1,9 @@
 # X2 2026 睿抗智慧养老比赛环境
 
+> `sim-control` 分支用于当前 MuJoCo 首次控制验证。请从
+> [`user_control/README.md`](user_control/README.md) 开始；该分支不会改动
+> 官方 `example/py`，也不会影响 `main` 分支。
+
 这个 ROS 2 工作空间从 `link_u_os_competition-main.tar.gz` 中提取并封装了睿抗 2026 智慧养老组的 MuJoCo 比赛场景，同时提供：
 
 - 不修改原始 `sim_mujoco` 的场景配置生成工具；
@@ -42,10 +46,9 @@ x2_competition_ws/
 
 ```bash
 cd ~/x2_ws/x2_competition_ws
-source /opt/ros/humble/setup.bash
 rosdep install --from-paths src --ignore-src -r -y
-colcon build --symlink-install
-source install/setup.bash
+bash user_control/build_ros2_runtime.sh
+source ~/x2_ws/ros2_runtime/install/setup.bash
 ```
 
 ## 生成包含比赛地图的仿真配置
@@ -56,35 +59,29 @@ source install/setup.bash
 ~/x2_ws/link_u_os_competition-main/Raicom2026/sim_mujoco
 ```
 
-生成一份独立配置，不覆盖官方文件：
+先把控制工具安装到赛事目录，再生成一份独立配置，不覆盖官方文件：
 
 ```bash
-source ~/x2_ws/x2_competition_ws/install/setup.bash
+cd ~/x2_ws/x2_competition_ws
+bash user_control/install.sh
 
-ros2 run x2_competition_bringup prepare_sim_configuration \
-  --base-config ~/x2_ws/link_u_os_competition-main/Raicom2026/sim_mujoco/configuration \
-  --output ~/x2_competition_generated/configuration
+cd ~/x2_ws/link_u_os_competition-main/Raicom2026/user_control
+source ./env.sh
+python3 ./prepare_sim_runtime.py
 ```
 
 启动带比赛地图的 MuJoCo：
 
 ```bash
-export ROS_DOMAIN_ID=20
-export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
-
-cd ~/x2_ws/link_u_os_competition-main/Raicom2026/sim_mujoco/bin
-./start_sim.sh -c ~/x2_competition_generated/configuration
+cd ~/x2_ws/link_u_os_competition-main/Raicom2026/user_control
+./start_sim.sh
 ```
 
 另开终端启动仿真运动控制模块：
 
 ```bash
-export ROS_DOMAIN_ID=20
-source /opt/ros/humble/setup.bash
-source ~/x2_ws/link_u_os_competition-main/Raicom2026/aimdk_msgs/share/aimdk_msgs/local_setup.bash
-
-cd ~/x2_ws/link_u_os_competition-main/Raicom2026/mc/bin
-./em_run.sh
+cd ~/x2_ws/link_u_os_competition-main/Raicom2026/user_control
+./start_mc.sh
 ```
 
 > `ROS_DOMAIN_ID=20` 来自压缩包提供的仿真 Docker 环境。连接真机时使用真机 SDK 的实际配置，不要盲目强制设置为 20。
@@ -92,7 +89,7 @@ cd ~/x2_ws/link_u_os_competition-main/Raicom2026/mc/bin
 ## 查看比赛点位
 
 ```bash
-source ~/x2_ws/x2_competition_ws/install/setup.bash
+source ~/x2_ws/ros2_runtime/install/setup.bash
 ros2 launch x2_competition_bringup competition_environment.launch.py profile:=mujoco
 ```
 
